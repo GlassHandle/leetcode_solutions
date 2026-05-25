@@ -1,0 +1,13 @@
+import pandas as pd
+
+def createDataframe(student_data: List[List[int]]) -> pd.DataFrame:
+    l1=[]
+    l2=[]
+    for i in student_data:
+        l1.append(i[0])
+        l2.append(i[1])
+    n=pd.DataFrame({
+        "student_id":l1,
+        "age":l2
+    })
+    return n

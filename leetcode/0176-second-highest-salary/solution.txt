@@ -1,0 +1,10 @@
+import pandas as pd
+
+def second_highest_salary(employee: pd.DataFrame) -> pd.DataFrame:
+    a=sorted(employee["salary"])
+    if a:
+        m=a[-1] 
+    while a and a[-1]==m:
+        a.pop() 
+    return pd.DataFrame({
+        "SecondHighestSalary":[a[-1] if a else None]})

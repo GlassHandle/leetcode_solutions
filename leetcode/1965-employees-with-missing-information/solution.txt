@@ -1,0 +1,9 @@
+-- Write your PostgreSQL query statement below
+
+SELECT employee_id
+FROM salaries
+WHERE employee_id NOT IN (SELECT employee_id FROM employees)
+UNION
+SELECT employee_id 
+FROM employees
+WHERE employee_id NOT IN (SELECT employee_id FROM salaries) order by employee_id
