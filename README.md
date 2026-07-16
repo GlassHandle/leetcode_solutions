@@ -1,4 +1,4 @@
-# LeetCode Solutions 🚀
+# LeetCode Solutions 
 
 A collection of my accepted LeetCode solutions organized by problem number and title.
 
