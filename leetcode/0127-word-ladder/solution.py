@@ -1,0 +1,23 @@
+class Solution:
+    def ladderLength(self, beginWord: str, endWord: str, wordList: List[str]) -> int:
+        if endWord not in wordList:
+            return 0
+        wordList.append(beginWord)
+        wordSet=set(wordList)
+        stack=[beginWord]
+        visited=set()
+        ans=1
+        while stack:
+            stack2=[]
+            for i in stack:
+                    for j in range(len(i)):
+                        for k in "abcdefghijklmnopqrstuvwxyz":
+                            parse=i[0:j]+k+i[j+1:]
+                            if parse in wordSet and parse not in visited:
+                                if parse==endWord:
+                                    return ans+1
+                                stack2.append(parse)
+                                visited.add(parse)
+            ans+=1
+            stack=stack2   
+        return 0
